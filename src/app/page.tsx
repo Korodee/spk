@@ -115,47 +115,94 @@ export default function Home() {
             Venez profiter de notre piste de karting avec notre horaire automnal !
           </p>
       
-          <div className="grid md:grid-cols-2 gap-6 mt-12">
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
-              <h3 className="text-2xl font-black text-orange-400 mb-3">
-                Lundi au Mercredi
-              </h3>
-      
-              <p className="text-3xl font-extrabold">
-                12h à 17h
-              </p>
-            </div>
-      
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
-              <h3 className="text-2xl font-black text-yellow-400 mb-3">
-                Jeudi et Vendredi
-              </h3>
-      
-              <p className="text-3xl font-extrabold">
-                12h à 21h
-              </p>
-            </div>
-      
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
-              <h3 className="text-2xl font-black text-purple-400 mb-3">
-                Samedi
-              </h3>
-      
-              <p className="text-3xl font-extrabold">
-                9h à 21h
-              </p>
+          <div className="mt-12">
+            <div className="grid md:grid-cols-2 gap-6">
+
+              {/* Horaire régulier */}
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 
+                              border border-white/10 text-center flex flex-col 
+                              items-center justify-center">
+
+                <span className="text-sm font-bold uppercase tracking-widest 
+                                text-orange-400 mb-4">
+                  Horaire régulier
+                </span>
+
+                <h3 className="text-2xl md:text-3xl font-black mb-4">
+                  Vendredi au lundi
+                </h3>
+
+                <p className="text-4xl md:text-5xl font-extrabold text-orange-400">
+                  12 h à 17 h
+                </p>
+
+                <p className="text-gray-300 mt-4">
+                  Ouvert à tous, sans réservation.
+                </p>
+              </div>
+
+              {/* Ouverture sur réservation */}
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 
+                              border border-white/10 text-center flex flex-col 
+                              items-center justify-center">
+
+                <span className="text-sm font-bold uppercase tracking-widest 
+                                text-purple-400 mb-4">
+                  Sur réservation
+                </span>
+
+                <h3 className="text-2xl md:text-3xl font-black mb-4">
+                  En dehors de nos heures régulières
+                </h3>
+
+                <p className="text-2xl font-extrabold text-purple-400">
+                  Groupes de 4 personnes et plus
+                </p>
+
+                <p className="text-gray-300 mt-4">
+                  Contactez-nous pour planifier votre visite !
+                </p>
+              </div>
+
             </div>
 
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
-              <h3 className="text-2xl font-black text-blue-400 mb-3">
-                Dimanche
-              </h3>
-      
-              <p className="text-3xl font-extrabold">
-                9h à 17h
-              </p>
-            </div>
+            {/* Appel téléphonique */}
+            <div className="mt-8 text-center">
 
+              <h3 className="text-2xl font-black mb-4">
+                Appelez-nous !
+              </h3>
+
+              <a
+                href="tel:+14186933334"
+                className="inline-flex items-center justify-center gap-3
+                          bg-orange-500 hover:bg-orange-600
+                          text-white font-black text-2xl
+                          px-8 py-4 rounded-xl shadow-lg
+                          transition-all duration-300
+                          hover:scale-105"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-6 h-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M3 5a2 2 0 012-2h3l2 5-3 2
+                      a16 16 0 007 7l2-3 5 2v3
+                      a2 2 0 01-2 2C10.16 21 3 13.84 3 5z"
+                  />
+                </svg>
+
+                418-693-3334
+              </a>
+
+            </div>
           </div>
         </div>
       </section>
