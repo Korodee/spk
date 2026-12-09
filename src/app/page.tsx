@@ -104,7 +104,7 @@ export default function Home() {
       
         <div className="relative z-10 max-w-5xl mx-auto text-center text-white">
           <p className="text-orange-400 uppercase tracking-widest font-bold">
-            Saison de karting 2026
+            Saison de karting hivernale 2026-2027
           </p>
       
           <h2 className="text-3xl md:text-5xl font-black mt-3">
@@ -112,7 +112,7 @@ export default function Home() {
           </h2>
       
           <p className="text-gray-200 max-w-3xl mx-auto mt-6 text-lg md:text-xl">
-            Venez profiter de notre piste de karting avec notre horaire automnal !
+            Venez profiter de notre piste de karting avec notre horaire hivernal !
           </p>
       
           <div className="mt-12">
@@ -122,7 +122,19 @@ export default function Home() {
               <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 
                               border border-white/10 text-center flex flex-col 
                               items-center justify-center">
-
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-12 h-12 text-orange-400 mb-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.8}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 6v6l4 2" />
+                </svg>
                 <span className="text-sm font-bold uppercase tracking-widest 
                                 text-orange-400 mb-4">
                   Horaire régulier
@@ -146,6 +158,21 @@ export default function Home() {
                               border border-white/10 text-center flex flex-col 
                               items-center justify-center">
 
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-12 h-12 text-purple-400 mb-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.8}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
                 <span className="text-sm font-bold uppercase tracking-widest 
                                 text-purple-400 mb-4">
                   Sur réservation
