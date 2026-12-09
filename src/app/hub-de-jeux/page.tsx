@@ -592,7 +592,7 @@ const HubDeJeuxPage = () => {
             </div>
             <h2 className="text-4xl md:text-5xl font-black text-white mb-6">
               Casse-Croûte{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-white-400">
                 Ouvert
               </span>
             </h2>
