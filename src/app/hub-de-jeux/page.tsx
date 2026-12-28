@@ -356,10 +356,18 @@ const HubDeJeuxPage = () => {
                 >
                   <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 md:p-8 max-w-2xl mx-auto">
                     <p className="text-lg md:text-xl text-gray-300 mb-2">
-                      <span className="font-bold text-yellow-400">Tarif Active Zone :</span> 75 minutes de jeux, accès aux différentes salles = <span className="font-bold text-white">31.00$ par personne + tx</span>
-                    </p>
-                  </div>
-                </motion.div>
+                      <span className="font-bold text-yellow-400">
+                        Tarifs Active Zone :
+                      </span>
+                      <br />
+                      Accès aux différentes salles de jeux
+                      <br />
+                      75 minutes — <span className="font-bold text-white">29,95 $ par personne + tx</span>
+                      <br />
+                      45 minutes — <span className="font-bold text-white">19,95 $ par personne + tx</span>
+                                          </p>
+                                        </div>
+                                      </motion.div>
 
                 <motion.div
                   className="text-center mt-8"
