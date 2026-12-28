@@ -164,7 +164,7 @@ export default function Home() {
             Saison de karting hivernale 2026-2027
           </p>
           <h2 className="text-3xl md:text-5xl font-black mt-3">
-            Nouvel horaire
+            Nouvel horaire de karting
           </h2>
           <p className="text-gray-200 max-w-3xl mx-auto mt-6 text-lg md:text-xl">
             Venez profiter de notre piste de karting avec notre horaire hivernal !
