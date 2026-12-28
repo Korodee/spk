@@ -26,21 +26,34 @@ function GrilleHoraire({ activite }: { activite: "amusement" | "karting" }) {
     <dl
       lang="fr"
       aria-label={activite === "karting" ? "Horaire du karting" : "Horaire général"}
-      className="mx-auto flex max-w-md flex-wrap justify-center gap-2 md:max-w-4xl"
+      className="mx-auto grid w-full max-w-[96rem] grid-cols-2 gap-2 sm:grid-cols-12 sm:gap-3 lg:grid-cols-7 xl:gap-4"
     >
-      {horaires.map((ligne) => {
+      {horaires.map((ligne, index) => {
         const heures = ligne[activite];
         const accent = heures === "Sur réservation" || heures.endsWith("minuit");
+        // Sur tablette, quatre cases sur la première ligne, trois sur la seconde.
+        const largeur = index < 4 ? "sm:col-span-3" : "sm:col-span-4";
+        const couleur = accent
+          ? "border-purple-400/50 border-t-purple-400 bg-[#211232]/90"
+          : "border-orange-400/50 border-t-orange-400 bg-[#101723]/90";
 
         return (
           <div
             key={ligne.jour}
-            className="min-w-0 basis-[calc(25%_-_0.375rem)] rounded-xl border border-white/20 bg-black/50 py-2.5 text-center text-xs backdrop-blur-sm md:flex-1 md:text-sm"
+            className={`flex min-w-0 items-center justify-center rounded-xl border border-t-[3px] px-2 py-2 text-center shadow-lg backdrop-blur-md sm:flex-col sm:gap-1 sm:py-3 lg:col-span-1 lg:py-4 xl:gap-2 xl:py-5 2xl:py-6 ${largeur} ${couleur} ${
+              index === 0 ? "col-span-2 gap-4" : "flex-col"
+            }`}
           >
-            <dt className={accent ? "font-bold text-purple-300" : "font-bold text-orange-300"}>
+            <dt className={`text-sm font-bold sm:text-base xl:text-lg 2xl:text-xl ${
+              accent ? "text-purple-300" : "text-orange-300"
+            }`}>
               {ligne.jour}
             </dt>
-            <dd className="mt-1 break-words font-semibold text-white">
+            <dd className={`font-extrabold leading-tight text-white tabular-nums ${
+              heures === "Sur réservation"
+                ? "text-sm sm:text-base lg:text-sm xl:text-lg 2xl:text-xl"
+                : "text-base sm:text-lg lg:text-base xl:text-xl 2xl:text-2xl"
+            }`}>
               {heures}
             </dd>
           </div>
@@ -70,41 +83,41 @@ export default function Home() {
 
   return (
     <>
-      <div className="relative flex min-h-screen w-full flex-col overflow-hidden">
+      <div className="relative flex min-h-[100svh] w-full flex-col">
         <div
           className="absolute inset-0 bg-cover bg-center z-0"
           style={{ backgroundImage: "url('/hero-img.jpg')" }}
         />
         <div className="absolute inset-0 bg-black/60 z-10" />
 
-        <div className="relative z-20 flex flex-1 flex-col items-center justify-center px-3 pt-28 pb-10 text-white font-sans">
+        <div className="relative z-20 flex flex-1 flex-col items-center justify-center px-3 pt-20 pb-5 text-white font-sans sm:px-6 md:pt-24 md:pb-8 lg:px-8 xl:px-12">
           <motion.div
-            className="w-full max-w-4xl text-center"
+            className="w-full max-w-[96rem] text-center"
             variants={containerVariants}
             initial="hidden"
             animate="visible"
           >
             <motion.p
-              className="text-lg md:text-xl px-4 tracking-widest uppercase mb-4 text-gray-300"
+              className="mb-2 text-xs uppercase tracking-widest text-gray-300 sm:text-base md:mb-4 md:text-xl"
               variants={itemVariants}
             >
               Passer une journée inoubliable
             </motion.p>
 
             <motion.h1
-              className="spk-hero-title text-5xl md:text-8xl font-black"
+              className="spk-hero-title text-[clamp(2.5rem,12vw,3rem)] leading-none font-black sm:text-7xl md:text-8xl"
               variants={itemVariants}
             >
               Amusement
             </motion.h1>
             <motion.h2
-              className="spk-hero-title text-5xl md:text-8xl font-black"
+              className="spk-hero-title text-[clamp(2.5rem,12vw,3rem)] leading-none font-black sm:text-7xl md:text-8xl"
               variants={itemVariants}
             >
               SPK
             </motion.h2>
 
-            <motion.div variants={itemVariants} className="mt-8">
+            <motion.div variants={itemVariants} className="mt-4 md:mt-8">
               <BookingButton
                 className="px-10 py-4 font-semibold text-white uppercase tracking-wider bg-gradient-to-r from-orange-500 to-purple-600 rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 cursor-pointer"
                 whileHover={{ boxShadow: "0px 0px 20px rgb(255,255,255,0.4)" }}
@@ -115,12 +128,12 @@ export default function Home() {
 
             <motion.section
               variants={itemVariants}
-              className="mt-7"
+              className="mt-5 md:mt-8 xl:mt-10"
               aria-labelledby="heures-ouverture"
             >
               <h2
                 id="heures-ouverture"
-                className="mb-3 text-xs font-bold uppercase tracking-widest text-white md:text-sm"
+                className="mb-3 text-base font-black uppercase tracking-wide text-white drop-shadow-lg sm:text-xl md:mb-4 xl:mb-5 xl:text-2xl"
               >
                 Ouvert tous les jours dès <span className="whitespace-nowrap text-orange-300">9 h</span>
               </h2>
@@ -130,7 +143,7 @@ export default function Home() {
         </div>
 
         <motion.div
-          className="relative hidden md:block w-full z-30 pb-12"
+          className="relative z-30 w-full pb-5 md:pb-8 xl:pb-12 max-md:[&_.gap-y-6]:gap-y-2 max-md:[&_.backdrop-blur-md]:bg-black/60"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.2, type: "spring", stiffness: 100 }}
@@ -139,14 +152,14 @@ export default function Home() {
         </motion.div>
       </div>
 
-      <section className="relative py-20 px-3 overflow-hidden">
+      <section className="relative overflow-hidden px-3 py-14 sm:px-6 md:py-20 lg:px-8 xl:px-12">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: "url('/kart4_tronqué.jpg')" }}
         />
         <div className="absolute inset-0 bg-black/70" />
 
-        <div className="relative z-10 max-w-5xl mx-auto text-center text-white">
+        <div className="relative z-10 mx-auto max-w-[96rem] text-center text-white">
           <p className="text-orange-400 uppercase tracking-widest font-bold">
             Saison de karting hivernale 2026-2027
           </p>
