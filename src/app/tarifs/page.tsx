@@ -279,10 +279,16 @@ const ratesData: RateCategory[] = [
     image: "/active-zone.jpg",
     items: [
       {
-        name: "Accès Active Zone",
-        price: "31.00$",
+        name: "Accès Active Zone 75",
+        price: "39.95$",
         subtitle: "+ taxes / personne",
         description: "75 minutes de jeux dans toutes les salles",
+      },
+      {
+        name: "Accès Active Zone 45",
+        price: "19.95$",
+        subtitle: "+ taxes / personne",
+        description: "45 minutes de jeux dans toutes les salles",
       },
     ],
   },
