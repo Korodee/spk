@@ -280,7 +280,7 @@ const ratesData: RateCategory[] = [
     items: [
       {
         name: "Accès Active Zone",
-        price: "39.95$",
+        price: "29.95$",
         subtitle: "+ taxes / personne",
         description: "75 minutes de jeux dans toutes les salles",
       },
