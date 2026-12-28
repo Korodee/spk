@@ -362,9 +362,9 @@ const HubDeJeuxPage = () => {
                       <br />
                       Accès aux différentes salles de jeux
                       <br />
-                      75 minutes — <span className="font-bold text-white">29,95 $ par personne + tx</span>
+                      75 minutes — <span className="font-bold text-white">29,95 $ par personne + taxes</span>
                       <br />
-                      45 minutes — <span className="font-bold text-white">19,95 $ par personne + tx</span>
+                      45 minutes — <span className="font-bold text-white">19,95 $ par personne + taxes</span>
                                           </p>
                                         </div>
                                       </motion.div>
